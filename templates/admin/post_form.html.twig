@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block body %}
+<div style="background: linear-gradient(135deg, #1a1a2e, #0f3460); color:white; padding: 30px 0; margin-bottom: 30px;">
+    <div class="container">
+        <a href="{{ path('admin_index') }}" class="text-white opacity-75 text-decoration-none small">
+            <i class="bi bi-arrow-left me-1"></i>Back to Admin
+        </a>
+        <h1 class="mb-0 fw-bold mt-2"><i class="bi bi-file-earmark-text me-2"></i>{{ title }}</h1>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm rounded-4 p-4">
+                {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Title</label>
+                    {{ form_widget(form.title, {'attr': {'class': 'form-control form-control-lg', 'placeholder': 'Enter post title...'}}) }}
+                    {{ form_errors(form.title) }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Content</label>
+                    {{ form_widget(form.content, {'attr': {'class': 'form-control', 'rows': 12, 'placeholder': 'Write your post content...'}}) }}
+                    {{ form_errors(form.content) }}
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Category</label>
+                        {{ form_widget(form.category, {'attr': {'class': 'form-select'}}) }}
+                        {{ form_errors(form.category) }}
+                    </div>
+                    <div class="col-md-6 d-flex align-items-end">
+                        <div class="form-check form-switch mb-2">
+                            {{ form_widget(form.published, {'attr': {'class': 'form-check-input', 'role': 'switch'}}) }}
+                            <label class="form-check-label fw-semibold ms-2">Publish immediately</label>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn text-white fw-semibold px-4"
+                            style="background: linear-gradient(135deg, #1a1a2e, #0f3460);">
+                        <i class="bi bi-save me-2"></i>Save Post
+                    </button>
+                    <a href="{{ path('admin_index') }}" class="btn btn-outline-secondary px-4">
+                        <i class="bi bi-x me-1"></i>Cancel
+                    </a>
+                </div>
+
+                {{ form_end(form) }}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
