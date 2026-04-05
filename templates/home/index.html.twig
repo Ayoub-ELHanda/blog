@@ -1,48 +1,64 @@
 {% extends 'base.html.twig' %}
-
-{% block title %}Home — My Blog{% endblock %}
+{% block title %}Home — MyBlog{% endblock %}
 
 {% block body %}
 <div class="hero">
-    <div class="container">
-        <h1><i class="bi bi-newspaper me-2"></i>Latest Posts</h1>
-        <p>Discover our latest articles and tutorials</p>
+    <div class="container position-relative">
+        <p class="mb-2" style="color:#a5b4fc; font-weight:600; font-size:0.9rem; letter-spacing:1px;">WELCOME TO</p>
+        <h1>The <span class="accent">Blog</span> that<br>keeps you inspired.</h1>
+        <p>Fresh articles, tutorials and stories — updated regularly.</p>
     </div>
 </div>
 
-<div class="container">
+<div class="container pb-5">
     {% if posts is empty %}
-        <div class="text-center py-5">
-            <i class="bi bi-inbox" style="font-size: 4rem; color: #ccc;"></i>
-            <p class="mt-3 text-muted fs-5">No posts yet. Check back soon!</p>
+        <div class="empty-state">
+            <i class="bi bi-journal-x d-block mb-3"></i>
+            <p class="fs-5 fw-semibold">No posts yet</p>
+            <p class="small">Check back soon for new articles!</p>
         </div>
     {% else %}
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold fs-4 mb-0" style="color:#0f172a;">
+                Latest Posts
+                <span class="ms-2 badge rounded-pill" style="background:rgba(99,102,241,0.1);color:#6366f1;font-size:0.75rem;">{{ posts|length }}</span>
+            </h2>
+        </div>
         <div class="row g-4">
             {% for post in posts %}
                 <div class="col-md-6 col-lg-4">
-                    <div class="card post-card h-100">
+                    <div class="post-card h-100 d-flex flex-column">
+                        <div class="card-top-bar"></div>
                         <div class="card-body d-flex flex-column">
-                            <div class="mb-2">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
                                 {% if post.category %}
                                     <span class="category-badge">
-                                        <i class="bi bi-tag me-1"></i>{{ post.category.name }}
+                                        <i class="bi bi-hash"></i>{{ post.category.name }}
                                     </span>
+                                {% else %}
+                                    <span></span>
                                 {% endif %}
+                                <span style="font-size:0.75rem;color:#94a3b8;">
+                                    {{ post.createdAt|date('M d') }}
+                                </span>
                             </div>
-                            <h5 class="card-title mb-2">
+
+                            <h5 class="card-title mb-2 flex-grow-0">
                                 <a href="{{ path('post_show', {slug: post.slug}) }}">{{ post.title }}</a>
                             </h5>
-                            <p class="post-meta mb-2">
-                                <i class="bi bi-person me-1"></i>{{ post.author.email }}
-                                <span class="mx-2">·</span>
-                                <i class="bi bi-calendar3 me-1"></i>{{ post.createdAt|date('M d, Y') }}
-                            </p>
+
+                            <div class="post-meta mb-3">
+                                <span><i class="bi bi-person"></i> {{ post.author.email|split('@')[0] }}</span>
+                                <span><i class="bi bi-calendar3"></i> {{ post.createdAt|date('Y') }}</span>
+                            </div>
+
                             <p class="post-excerpt flex-grow-1">
-                                {{ post.content|slice(0, 150) }}...
+                                {{ post.content|slice(0, 130) }}…
                             </p>
+
                             <div class="mt-3">
-                                <a href="{{ path('post_show', {slug: post.slug}) }}" class="btn btn-read-more">
-                                    Read more <i class="bi bi-arrow-right ms-1"></i>
+                                <a href="{{ path('post_show', {slug: post.slug}) }}" class="btn-read-more">
+                                    Read article <i class="bi bi-arrow-right"></i>
                                 </a>
                             </div>
                         </div>

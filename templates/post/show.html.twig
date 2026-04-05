@@ -1,5 +1,4 @@
 {% extends 'base.html.twig' %}
-
 {% block title %}{{ post.title }}{% endblock %}
 
 {% block body %}
@@ -7,33 +6,41 @@
     <div class="row justify-content-center">
         <div class="col-lg-8">
 
-            <a href="{{ path('home') }}" class="btn btn-outline-secondary btn-sm mb-4">
-                <i class="bi bi-arrow-left me-1"></i>Back to posts
+            <a href="{{ path('home') }}" class="d-inline-flex align-items-center gap-2 mb-4 text-decoration-none"
+               style="color:#6366f1; font-weight:600; font-size:0.9rem;">
+                <i class="bi bi-arrow-left"></i> Back to posts
             </a>
 
             <div class="post-full">
-                {% if post.category %}
-                    <span class="category-badge mb-3 d-inline-block">
-                        <i class="bi bi-tag me-1"></i>{{ post.category.name }}
+                <div class="d-flex align-items-center gap-2 mb-4">
+                    {% if post.category %}
+                        <span class="category-badge">
+                            <i class="bi bi-hash"></i>{{ post.category.name }}
+                        </span>
+                    {% endif %}
+                </div>
+
+                <h1 class="mb-4">{{ post.title }}</h1>
+
+                <div class="post-meta mb-4 pb-4" style="border-bottom: 1px solid #f1f5f9;">
+                    <span>
+                        <i class="bi bi-person-circle"></i>
+                        <strong>{{ post.author.email|split('@')[0] }}</strong>
                     </span>
-                {% endif %}
-
-                <h1 class="mt-2 mb-3">{{ post.title }}</h1>
-
-                <div class="post-meta mb-4 pb-3 border-bottom">
-                    <i class="bi bi-person-circle me-1"></i>
-                    <strong>{{ post.author.email }}</strong>
-                    <span class="mx-2">·</span>
-                    <i class="bi bi-calendar3 me-1"></i>
-                    {{ post.createdAt|date('F d, Y') }}
+                    <span><i class="bi bi-calendar3"></i> {{ post.createdAt|date('F d, Y') }}</span>
                     {% if post.updatedAt %}
-                        <span class="mx-2">·</span>
-                        <i class="bi bi-pencil me-1"></i>Updated {{ post.updatedAt|date('F d, Y') }}
+                        <span><i class="bi bi-pencil"></i> Updated {{ post.updatedAt|date('M d, Y') }}</span>
                     {% endif %}
                 </div>
 
                 <div class="post-content">
                     {{ post.content|nl2br }}
+                </div>
+
+                <div class="mt-5 pt-4" style="border-top: 1px solid #f1f5f9;">
+                    <a href="{{ path('home') }}" class="btn-read-more">
+                        <i class="bi bi-arrow-left"></i> All posts
+                    </a>
                 </div>
             </div>
 
